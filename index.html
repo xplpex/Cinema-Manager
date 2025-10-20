@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Controle de Cinema</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🎬 CinemaControl</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Início</a></li>
+                <li><a href="cadastro-filmes.html" class="nav-link">Cadastro de Filmes</a></li>
+                <li><a href="cadastro-salas.html" class="nav-link">Cadastro de Salas</a></li>
+                <li><a href="cadastro-sessoes.html" class="nav-link">Cadastro de Sessões</a></li>
+                <li><a href="venda-ingressos.html" class="nav-link">Venda de Ingressos</a></li>
+                <li><a href="sessoes.html" class="nav-link">Sessões Disponíveis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Bem-vindo ao Sistema de Controle de Cinema</h2>
+            <p>Gerencie filmes, salas, sessões e vendas de ingressos de forma simples e eficiente.</p>
+        </section>
+
+        <section class="features">
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎭</div>
+                    <h3>Cadastro de Filmes</h3>
+                    <p>Registre novos filmes com informações completas como título, gênero, classificação e duração.</p>
+                    <a href="cadastro-filmes.html" class="btn btn-primary">Acessar</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🏛️</div>
+                    <h3>Cadastro de Salas</h3>
+                    <p>Configure as salas do cinema com capacidade, tipo de projeção e outras especificações.</p>
+                    <a href="cadastro-salas.html" class="btn btn-primary">Acessar</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Cadastro de Sessões</h3>
+                    <p>Programe sessões combinando filmes, salas, horários e preços.</p>
+                    <a href="cadastro-sessoes.html" class="btn btn-primary">Acessar</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎫</div>
+                    <h3>Venda de Ingressos</h3>
+                    <p>Realize vendas de ingressos com informações do cliente e forma de pagamento.</p>
+                    <a href="venda-ingressos.html" class="btn btn-primary">Acessar</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Sessões Disponíveis</h3>
+                    <p>Visualize todas as sessões programadas e disponíveis para venda.</p>
+                    <a href="sessoes.html" class="btn btn-primary">Acessar</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" id="total-filmes">0</span>
+                    <span class="stat-label">Filmes Cadastrados</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="total-salas">0</span>
+                    <span class="stat-label">Salas Disponíveis</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="total-sessoes">0</span>
+                    <span class="stat-label">Sessões Programadas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="total-ingressos">0</span>
+                    <span class="stat-label">Ingressos Vendidos</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Sistema de Controle de Cinema. Desenvolvido com HTML, CSS e JavaScript.</p>
+    </footer>
+
+    <script src="common.js"></script>
+    <script>
+        // Atualizar estatísticas na página inicial
+        function atualizarEstatisticas() {
+            const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+            const salas = JSON.parse(localStorage.getItem('salas') || '[]');
+            const sessoes = JSON.parse(localStorage.getItem('sessoes') || '[]');
+            const ingressos = JSON.parse(localStorage.getItem('ingressos') || '[]');
+
+            document.getElementById('total-filmes').textContent = filmes.length;
+            document.getElementById('total-salas').textContent = salas.length;
+            document.getElementById('total-sessoes').textContent = sessoes.length;
+            document.getElementById('total-ingressos').textContent = ingressos.length;
+        }
+
+        // Atualizar estatísticas quando a página carregar
+        document.addEventListener('DOMContentLoaded', atualizarEstatisticas);
+    </script>
+</body>
+</html>

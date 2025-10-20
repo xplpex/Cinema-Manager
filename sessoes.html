@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sessões Disponíveis - Cinema System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🎬 CinemaControl</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="cadastro-filmes.html" class="nav-link">Cadastro de Filmes</a></li>
+                <li><a href="cadastro-salas.html" class="nav-link">Cadastro de Salas</a></li>
+                <li><a href="cadastro-sessoes.html" class="nav-link">Cadastro de Sessões</a></li>
+                <li><a href="venda-ingressos.html" class="nav-link">Venda de Ingressos</a></li>
+                <li><a href="sessoes.html" class="nav-link active">Sessões Disponíveis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Sessões Disponíveis</h1>
+            <p>Confira todas as sessões disponíveis para compra de ingressos</p>
+        </div>
+
+        <!-- Filtros -->
+        <div class="card">
+            <h3>Filtros</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="filtroFilme">Filme:</label>
+                    <select id="filtroFilme">
+                        <option value="">Todos os filmes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filtroSala">Sala:</label>
+                    <select id="filtroSala">
+                        <option value="">Todas as salas</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filtroData">Data:</label>
+                    <input type="date" id="filtroData">
+                </div>
+                <div class="form-group">
+                    <button type="button" onclick="aplicarFiltros()" class="btn btn-secondary">Filtrar</button>
+                    <button type="button" onclick="limparFiltros()" class="btn btn-outline">Limpar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de Sessões -->
+        <div id="sessoesContainer">
+            <!-- Sessões serão carregadas aqui -->
+        </div>
+
+        <!-- Modal de Detalhes da Sessão -->
+        <div id="modalDetalhes" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="fecharModal()">&times;</span>
+                <h2>Detalhes da Sessão</h2>
+                <div id="detalhesContent"></div>
+                <div class="modal-actions">
+                    <button onclick="comprarIngresso()" class="btn btn-primary">Comprar Ingresso</button>
+                    <button onclick="fecharModal()" class="btn btn-secondary">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Cinema System. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="common.js"></script>
+    <script>
+        let sessoesFiltradas = [];
+        let sessaoSelecionada = null;
+
+        // Carregar dados ao inicializar a página
+        document.addEventListener('DOMContentLoaded', function () {
+            highlightActiveNav();
+            carregarFiltros();
+            carregarSessoes();
+        });
+
+        // Carregar opções dos filtros
+        function carregarFiltros() {
+            const filmes = loadData('filmes') || [];
+            const salas = loadData('salas') || [];
+
+            // Carregar filmes no filtro
+            const filtroFilme = document.getElementById('filtroFilme');
+            filmes.forEach(filme => {
+                const option = document.createElement('option');
+                option.value = filme.id;
+                option.textContent = filme.titulo;
+                filtroFilme.appendChild(option);
+            });
+
+            // Carregar salas no filtro
+            const filtroSala = document.getElementById('filtroSala');
+            salas.forEach(sala => {
+                const option = document.createElement('option');
+                option.value = sala.id;
+                option.textContent = sala.nome;
+                filtroSala.appendChild(option);
+            });
+        }
+
+        // Carregar e exibir sessões
+        function carregarSessoes() {
+            const sessoes = loadData('sessoes') || [];
+            const filmes = loadData('filmes') || [];
+            const salas = loadData('salas') || [];
+            const ingressos = loadData('ingressos') || [];
+
+            // Combinar dados das sessões com filmes e salas
+            const sessoesCompletas = sessoes.map(sessao => {
+                const filme = filmes.find(f => f.id === sessao.filmeId);
+                const sala = salas.find(s => s.id === sessao.salaId);
+                const ingressosVendidos = ingressos.filter(i => i.sessaoId === sessao.id).length;
+                const capacidadeSala = sala ? sala.capacidade : 0;
+                const assentosDisponiveis = capacidadeSala - ingressosVendidos;
+
+                return {
+                    ...sessao,
+                    filme: filme || { titulo: 'Filme não encontrado' },
+                    sala: sala || { nome: 'Sala não encontrada', capacidade: 0 },
+                    ingressosVendidos,
+                    assentosDisponiveis
+                };
+            });
+
+            // Filtrar apenas sessões futuras
+            const agora = new Date();
+            sessoesFiltradas = sessoesCompletas.filter(sessao => {
+                const dataSessao = new Date(sessao.dataHora);
+                return dataSessao > agora;
+            });
+
+            // Ordenar por data/hora
+            sessoesFiltradas.sort((a, b) => new Date(a.dataHora) - new Date(b.dataHora));
+
+            exibirSessoes(sessoesFiltradas);
+        }
+
+        // Exibir sessões na tela
+        function exibirSessoes(sessoes) {
+            const container = document.getElementById('sessoesContainer');
+
+            if (sessoes.length === 0) {
+                container.innerHTML = `
+                    <div class="card">
+                        <div class="empty-state">
+                            <h3>Nenhuma sessão encontrada</h3>
+                            <p>Não há sessões disponíveis com os filtros aplicados.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+
+            sessoes.forEach(sessao => {
+                const dataSessao = new Date(sessao.dataHora);
+                const dataFormatada = formatDate(dataSessao);
+                const horaFormatada = dataSessao.toLocaleTimeString('pt-BR', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                const disponibilidade = sessao.assentosDisponiveis > 0 ? 'Disponível' : 'Esgotado';
+                const statusClass = sessao.assentosDisponiveis > 0 ? 'status-available' : 'status-sold-out';
+
+                const card = document.createElement('div');
+                card.className = 'card sessao-card';
+                card.innerHTML = `
+                    <div class="sessao-header">
+                        <h3>${sessao.filme.titulo}</h3>
+                        <span class="status ${statusClass}">${disponibilidade}</span>
+                    </div>
+                    <div class="sessao-info">
+                        <div class="info-row">
+                            <span class="label">Sala:</span>
+                            <span>${sessao.sala.nome} (${sessao.sala.tipo || 'Padrão'})</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Data:</span>
+                            <span>${dataFormatada}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Horário:</span>
+                            <span>${horaFormatada}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Preço:</span>
+                            <span class="price">${formatCurrency(sessao.preco)}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Idioma:</span>
+                            <span>${sessao.idioma}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Formato:</span>
+                            <span>${sessao.formato}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Assentos:</span>
+                            <span>${sessao.assentosDisponiveis}/${sessao.sala.capacidade} disponíveis</span>
+                        </div>
+                    </div>
+                    <div class="sessao-actions">
+                        <button onclick="verDetalhes('${sessao.id}')" class="btn btn-outline">Ver Detalhes</button>
+                        ${sessao.assentosDisponiveis > 0 ?
+                        `<button onclick="comprarIngressoSessao('${sessao.id}')" class="btn btn-primary">Comprar Ingresso</button>` :
+                        `<button class="btn btn-disabled" disabled>Esgotado</button>`
+                    }
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Aplicar filtros
+        function aplicarFiltros() {
+            const filtroFilme = document.getElementById('filtroFilme').value;
+            const filtroSala = document.getElementById('filtroSala').value;
+            const filtroData = document.getElementById('filtroData').value;
+
+            let sessoesFiltradas = loadData('sessoes') || [];
+            const filmes = loadData('filmes') || [];
+            const salas = loadData('salas') || [];
+            const ingressos = loadData('ingressos') || [];
+
+            // Aplicar filtros
+            if (filtroFilme) {
+                sessoesFiltradas = sessoesFiltradas.filter(s => s.filmeId === filtroFilme);
+            }
+
+            if (filtroSala) {
+                sessoesFiltradas = sessoesFiltradas.filter(s => s.salaId === filtroSala);
+            }
+
+            if (filtroData) {
+                const dataFiltro = new Date(filtroData);
+                sessoesFiltradas = sessoesFiltradas.filter(s => {
+                    const dataSessao = new Date(s.dataHora);
+                    return dataSessao.toDateString() === dataFiltro.toDateString();
+                });
+            }
+
+            // Combinar dados e filtrar sessões futuras
+            const sessoesCompletas = sessoesFiltradas.map(sessao => {
+                const filme = filmes.find(f => f.id === sessao.filmeId);
+                const sala = salas.find(s => s.id === sessao.salaId);
+                const ingressosVendidos = ingressos.filter(i => i.sessaoId === sessao.id).length;
+                const capacidadeSala = sala ? sala.capacidade : 0;
+                const assentosDisponiveis = capacidadeSala - ingressosVendidos;
+
+                return {
+                    ...sessao,
+                    filme: filme || { titulo: 'Filme não encontrado' },
+                    sala: sala || { nome: 'Sala não encontrada', capacidade: 0 },
+                    ingressosVendidos,
+                    assentosDisponiveis
+                };
+            });
+
+            const agora = new Date();
+            const sessoesFuturas = sessoesCompletas.filter(sessao => {
+                const dataSessao = new Date(sessao.dataHora);
+                return dataSessao > agora;
+            });
+
+            sessoesFuturas.sort((a, b) => new Date(a.dataHora) - new Date(b.dataHora));
+            exibirSessoes(sessoesFuturas);
+        }
+
+        // Limpar filtros
+        function limparFiltros() {
+            document.getElementById('filtroFilme').value = '';
+            document.getElementById('filtroSala').value = '';
+            document.getElementById('filtroData').value = '';
+            carregarSessoes();
+        }
+
+        // Ver detalhes da sessão
+        function verDetalhes(sessaoId) {
+            const sessoes = loadData('sessoes') || [];
+            const filmes = loadData('filmes') || [];
+            const salas = loadData('salas') || [];
+            const ingressos = loadData('ingressos') || [];
+
+            const sessao = sessoes.find(s => s.id === sessaoId);
+            if (!sessao) return;
+
+            const filme = filmes.find(f => f.id === sessao.filmeId);
+            const sala = salas.find(s => s.id === sessao.salaId);
+            const ingressosVendidos = ingressos.filter(i => i.sessaoId === sessao.id);
+
+            sessaoSelecionada = sessao;
+
+            const dataSessao = new Date(sessao.dataHora);
+            const dataFormatada = formatDate(dataSessao);
+            const horaFormatada = dataSessao.toLocaleTimeString('pt-BR', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const assentosOcupados = ingressosVendidos.map(i => i.assento).join(', ') || 'Nenhum';
+
+            document.getElementById('detalhesContent').innerHTML = `
+                <div class="detalhes-sessao">
+                    <h3>${filme ? filme.titulo : 'Filme não encontrado'}</h3>
+                    <div class="detalhes-grid">
+                        <div class="detalhe-item">
+                            <strong>Descrição:</strong>
+                            <p>${filme ? filme.descricao : 'N/A'}</p>
+                        </div>
+                        <div class="detalhe-item">
+                            <strong>Gênero:</strong>
+                            <span>${filme ? filme.genero : 'N/A'}</span>
+                        </div>
+                        <div class="detalhe-item">
+                            <strong>Classificação:</strong>
+                            <span>${filme ? filme.classificacao : 'N/A'}</span>
+                        </div>
+                        <div class="detalhe-item">
+                            <strong>Duração:</strong>
+                            <span>${filme ? filme.duracao + ' minutos' : 'N/A'}</span>
+                        </div>
+                        <div class="detalhe-item">
+                            <strong>Sala:</strong>
+                            <span>${sala ? sala.nome : 'Sala não encontrada'}</span>
+                        </div>
+                        <div class="detalhe-item">
+                            <strong>Capacidade:</strong>
+                            <span>${sala ? sala.capacidade + ' lugares' : 'N/A'}</span>
+                        </div>
+                        <div class="detalhe-item">
+                            <strong>Tipo de Projeção:</strong>
+                            <span>${sala ? sala.tipo : 'N/A'}</span>
+                        </div>
+                        <div class="detalhe-item">
+                            <strong>Data e Hora:</strong>
+                            <span>${dataFormatada} às ${horaFormatada}</span>
+                        </div>
+                        <div class="detalhe-item">
+                            <strong>Preço:</strong>
+                            <span class="price">${formatCurrency(sessao.preco)}</span>
+                        </div>
+                        <div class="detalhe-item">
+                            <strong>Idioma:</strong>
+                            <span>${sessao.idioma}</span>
+                        </div>
+                        <div class="detalhe-item">
+                            <strong>Formato:</strong>
+                            <span>${sessao.formato}</span>
+                        </div>
+                        <div class="detalhe-item">
+                            <strong>Ingressos Vendidos:</strong>
+                            <span>${ingressosVendidos.length}/${sala ? sala.capacidade : 0}</span>
+                        </div>
+                        <div class="detalhe-item">
+                            <strong>Assentos Ocupados:</strong>
+                            <span>${assentosOcupados}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('modalDetalhes').style.display = 'block';
+        }
+
+        // Comprar ingresso para sessão específica
+        function comprarIngressoSessao(sessaoId) {
+            redirect(`venda-ingressos.html?sessao=${sessaoId}`);
+        }
+
+        // Comprar ingresso (do modal)
+        function comprarIngresso() {
+            if (sessaoSelecionada) {
+                redirect(`venda-ingressos.html?sessao=${sessaoSelecionada.id}`);
+            }
+        }
+
+        // Fechar modal
+        function fecharModal() {
+            document.getElementById('modalDetalhes').style.display = 'none';
+            sessaoSelecionada = null;
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function (event) {
+            const modal = document.getElementById('modalDetalhes');
+            if (event.target === modal) {
+                fecharModal();
+            }
+        }
+    </script>
+
+    <style>
+        .sessao-card {
+            margin-bottom: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .sessao-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .sessao-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sessao-header h3 {
+            margin: 0;
+            color: #333;
+        }
+
+        .status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-available {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-sold-out {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .sessao-info {
+            margin-bottom: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-row .label {
+            font-weight: 500;
+            color: #666;
+        }
+
+        .price {
+            font-weight: 600;
+            color: #007bff;
+            font-size: 1.1rem;
+        }
+
+        .sessao-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .detalhes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .detalhe-item {
+            padding: 0.75rem;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .detalhe-item strong {
+            display: block;
+            margin-bottom: 0.25rem;
+            color: #333;
+        }
+
+        .detalhe-item p {
+            margin: 0;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .modal-actions {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #666;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .sessao-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .info-row {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+
+            .sessao-actions {
+                flex-direction: column;
+            }
+
+            .detalhes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 2% auto;
+                width: 95%;
+                padding: 1rem;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</body>
+
+</html>

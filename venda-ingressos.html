@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venda de Ingressos - Sistema de Controle de Cinema</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🎬 CinemaControl</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="cadastro-filmes.html" class="nav-link">Cadastro de Filmes</a></li>
+                <li><a href="cadastro-salas.html" class="nav-link">Cadastro de Salas</a></li>
+                <li><a href="cadastro-sessoes.html" class="nav-link">Cadastro de Sessões</a></li>
+                <li><a href="venda-ingressos.html" class="nav-link active">Venda de Ingressos</a></li>
+                <li><a href="sessoes.html" class="nav-link">Sessões Disponíveis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Venda de Ingressos</h2>
+            <p>Realize vendas de ingressos com informações do cliente e forma de pagamento.</p>
+        </section>
+
+        <div class="form-container">
+            <form id="form-ingresso">
+                <div class="form-group">
+                    <label for="sessao">Sessão *</label>
+                    <select id="sessao" class="form-control" required>
+                        <option value="">Selecione uma sessão</option>
+                    </select>
+                    <small style="color: #666; margin-top: 0.5rem; display: block;">
+                        <a href="cadastro-sessoes.html" style="color: #667eea;">Cadastrar nova sessão</a> | 
+                        <a href="sessoes.html" style="color: #667eea;">Ver sessões disponíveis</a>
+                    </small>
+                </div>
+
+                <div id="info-sessao" class="card" style="display: none; margin-bottom: 1.5rem;">
+                    <div class="card-header">
+                        <h4 class="card-title">Informações da Sessão</h4>
+                    </div>
+                    <div id="detalhes-sessao">
+                        <!-- Detalhes da sessão serão carregados aqui -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nomeCliente">Nome do Cliente *</label>
+                    <input type="text" id="nomeCliente" class="form-control" required 
+                           placeholder="Digite o nome completo do cliente">
+                </div>
+
+                <div class="form-group">
+                    <label for="cpfCliente">CPF do Cliente *</label>
+                    <input type="text" id="cpfCliente" class="form-control" required 
+                           placeholder="000.000.000-00" maxlength="14">
+                </div>
+
+                <div class="form-group">
+                    <label for="assento">Assento *</label>
+                    <input type="text" id="assento" class="form-control" required 
+                           placeholder="Ex: A10, B15, C05" style="text-transform: uppercase;">
+                    <small style="color: #666; margin-top: 0.5rem; display: block;">
+                        Digite o código do assento (Ex: A10, B15, C05)
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipoPagamento">Tipo de Pagamento *</label>
+                    <select id="tipoPagamento" class="form-control" required>
+                        <option value="">Selecione o tipo de pagamento</option>
+                        <option value="cartao-credito">Cartão de Crédito</option>
+                        <option value="cartao-debito">Cartão de Débito</option>
+                        <option value="pix">PIX</option>
+                        <option value="dinheiro">Dinheiro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="observacoesVenda">Observações</label>
+                    <textarea id="observacoesVenda" class="form-control" rows="3" 
+                              placeholder="Informações adicionais sobre a venda"></textarea>
+                </div>
+
+                <div class="d-flex gap-1 justify-content-between">
+                    <button type="submit" class="btn btn-success">Confirmar Venda</button>
+                    <button type="button" class="btn btn-secondary" onclick="limparFormulario('form-ingresso')">
+                        Limpar Formulário
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="cinema-map-container">
+            <h3 class="mb-1">🎭 Mapa do Cinema</h3>
+            <div class="map-content">
+                <div class="map-image-container">
+                    <img src="mapacinema.jpg" alt="Mapa do Cinema" class="cinema-map-image">
+                    <div class="map-legend">
+                        <h4>Legenda:</h4>
+                        <div class="legend-item">
+                            <span class="legend-color available"></span>
+                            <span>Assento Disponível</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color occupied"></span>
+                            <span>Assento Ocupado</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color selected"></span>
+                            <span>Assento Selecionado</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="seat-info">
+                    <h4>Informações dos Assentos</h4>
+                    <div class="seat-grid" id="seat-grid">
+                        <!-- Grid de assentos será gerado dinamicamente -->
+                    </div>
+                    <div class="seat-selection-info">
+                        <p><strong>Assento selecionado:</strong> <span id="selected-seat">Nenhum</span></p>
+                        <p><strong>Preço:</strong> <span id="seat-price">R$ 0,00</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h3 class="mb-1">Ingressos Vendidos</h3>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <div>
+                    <label for="filtro-sessao">Filtrar por sessão:</label>
+                    <select id="filtro-sessao" class="form-control" style="width: auto; display: inline-block; margin-left: 0.5rem;">
+                        <option value="">Todas as sessões</option>
+                    </select>
+                </div>
+                <div>
+                    <strong>Total de ingressos: <span id="total-ingressos">0</span></strong>
+                </div>
+            </div>
+            <div id="lista-ingressos">
+                <!-- Lista de ingressos será carregada aqui -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Sistema de Controle de Cinema. Desenvolvido com HTML, CSS e JavaScript.</p>
+    </footer>
+
+    <script src="common.js"></script>
+    <script>
+        // Função para formatar CPF
+        function formatarCPF(cpf) {
+            cpf = cpf.replace(/\D/g, '');
+            cpf = cpf.replace(/(\d{3})(\d)/, '$1.$2');
+            cpf = cpf.replace(/(\d{3})(\d)/, '$1.$2');
+            cpf = cpf.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            return cpf;
+        }
+
+        // Função para carregar sessões no select
+        function carregarSessoes() {
+            const sessoes = loadData('sessoes') || [];
+            const selectSessao = document.getElementById('sessao');
+            const filtroSessao = document.getElementById('filtro-sessao');
+            
+            selectSessao.innerHTML = '<option value="">Selecione uma sessão</option>';
+            filtroSessao.innerHTML = '<option value="">Todas as sessões</option>';
+            
+            if (sessoes.length === 0) {
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = 'Nenhuma sessão cadastrada';
+                option.disabled = true;
+                selectSessao.appendChild(option);
+                return;
+            }
+
+            // Filtrar apenas sessões futuras
+            const agora = new Date();
+            const sessoesFuturas = sessoes.filter(sessao => new Date(sessao.dataHora) > agora);
+
+            if (sessoesFuturas.length === 0) {
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = 'Nenhuma sessão futura disponível';
+                option.disabled = true;
+                selectSessao.appendChild(option);
+                return;
+            }
+
+            // Ordenar por data/hora
+            sessoesFuturas.sort((a, b) => new Date(a.dataHora) - new Date(b.dataHora));
+
+            sessoesFuturas.forEach(sessao => {
+                const filme = findMovieById(sessao.filmeId);
+                const sala = findRoomById(sessao.salaId);
+                
+                if (filme && sala) {
+                    const dataFormatada = formatDate(new Date(sessao.dataHora));
+                    const texto = `${filme.titulo} - ${sala.nome} - ${dataFormatada} - ${formatCurrency(sessao.preco)}`;
+                    
+                    // Select principal
+                    const option = document.createElement('option');
+                    option.value = sessao.id;
+                    option.textContent = texto;
+                    selectSessao.appendChild(option);
+
+                    // Select de filtro
+                    const optionFiltro = document.createElement('option');
+                    optionFiltro.value = sessao.id;
+                    optionFiltro.textContent = texto;
+                    filtroSessao.appendChild(optionFiltro);
+                }
+            });
+
+            // Verificar se há sessão pré-selecionada na URL
+            const urlParams = getUrlParams();
+            if (urlParams.sessao) {
+                selectSessao.value = urlParams.sessao;
+                mostrarInfoSessao(urlParams.sessao);
+            }
+        }
+
+        // Função para mostrar informações da sessão
+        function mostrarInfoSessao(sessaoId) {
+            const infoDiv = document.getElementById('info-sessao');
+            const detalhesDiv = document.getElementById('detalhes-sessao');
+
+            if (!sessaoId) {
+                infoDiv.style.display = 'none';
+                return;
+            }
+
+            const sessao = buscarSessaoPorId(sessaoId);
+            if (!sessao) {
+                infoDiv.style.display = 'none';
+                return;
+            }
+
+            const filme = buscarFilmePorId(sessao.filmeId);
+            const sala = buscarSalaPorId(sessao.salaId);
+
+            if (!filme || !sala) {
+                infoDiv.style.display = 'none';
+                return;
+            }
+
+            const html = `
+                <p><strong>Filme:</strong> ${filme.titulo}</p>
+                <p><strong>Sala:</strong> ${sala.nome} (${sala.capacidade} assentos)</p>
+                <p><strong>Data/Hora:</strong> ${formatarData(sessao.dataHora)}</p>
+                <p><strong>Preço:</strong> ${formatarMoeda(sessao.preco)}</p>
+                <p><strong>Idioma:</strong> ${sessao.idioma}</p>
+                <p><strong>Formato:</strong> ${sessao.formato}</p>
+            `;
+
+            detalhesDiv.innerHTML = html;
+            infoDiv.style.display = 'block';
+        }
+
+        // Função para vender ingresso
+        function venderIngresso(evento) {
+            evento.preventDefault();
+
+            // Validar formulário
+            if (!validarFormulario('form-ingresso')) {
+                mostrarAlerta('Por favor, preencha todos os campos obrigatórios.', 'error');
+                return;
+            }
+
+            const sessaoId = document.getElementById('sessao').value;
+            const nomeCliente = document.getElementById('nomeCliente').value.trim();
+            const cpfCliente = document.getElementById('cpfCliente').value.replace(/\D/g, '');
+            const assento = document.getElementById('assento').value.trim().toUpperCase();
+            const tipoPagamento = document.getElementById('tipoPagamento').value;
+
+            // Validar CPF
+            if (!validarCPF(cpfCliente)) {
+                mostrarAlerta('CPF inválido. Digite um CPF com 11 dígitos.', 'error');
+                return;
+            }
+
+            // Verificar se o assento está disponível
+            if (!verificarAssentoDisponivel(sessaoId, assento)) {
+                mostrarAlerta('Este assento já está ocupado. Escolha outro assento.', 'error');
+                return;
+            }
+
+            // Verificar se a sessão ainda é válida (futura)
+            const sessao = buscarSessaoPorId(sessaoId);
+            if (!sessao || new Date(sessao.dataHora) <= new Date()) {
+                mostrarAlerta('Esta sessão não está mais disponível para venda.', 'error');
+                return;
+            }
+
+            // Criar objeto do ingresso
+            const ingresso = {
+                id: gerarId(),
+                sessaoId: sessaoId,
+                nomeCliente: nomeCliente,
+                cpfCliente: cpfCliente,
+                assento: assento,
+                tipoPagamento: tipoPagamento,
+                observacoes: document.getElementById('observacoesVenda').value.trim(),
+                dataVenda: new Date().toISOString(),
+                preco: sessao.preco
+            };
+
+            // Carregar ingressos existentes
+            const ingressos = carregarDados('ingressos');
+
+            // Adicionar novo ingresso
+            ingressos.push(ingresso);
+
+            // Salvar no localStorage
+            if (salvarDados('ingressos', ingressos)) {
+                mostrarAlerta('Ingresso vendido com sucesso!', 'success');
+                limparFormulario('form-ingresso');
+                document.getElementById('info-sessao').style.display = 'none';
+                carregarListaIngressos();
+            } else {
+                mostrarAlerta('Erro ao vender ingresso. Tente novamente.', 'error');
+            }
+        }
+
+        // Função para carregar lista de ingressos
+        function carregarListaIngressos(filtroSessaoId = '') {
+            const ingressos = carregarDados('ingressos');
+            const container = document.getElementById('lista-ingressos');
+
+            // Filtrar por sessão se especificado
+            const ingressosFiltrados = filtroSessaoId ? 
+                ingressos.filter(ingresso => ingresso.sessaoId === filtroSessaoId) : 
+                ingressos;
+
+            document.getElementById('total-ingressos').textContent = ingressosFiltrados.length;
+
+            if (ingressosFiltrados.length === 0) {
+                container.innerHTML = '<p class="text-center">Nenhum ingresso vendido ainda.</p>';
+                return;
+            }
+
+            // Ordenar por data de venda (mais recentes primeiro)
+            ingressosFiltrados.sort((a, b) => new Date(b.dataVenda) - new Date(a.dataVenda));
+
+            let html = `
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Filme/Sessão</th>
+                            <th>Assento</th>
+                            <th>Preço</th>
+                            <th>Pagamento</th>
+                            <th>Data da Venda</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            ingressosFiltrados.forEach(ingresso => {
+                const sessao = buscarSessaoPorId(ingresso.sessaoId);
+                const filme = sessao ? buscarFilmePorId(sessao.filmeId) : null;
+                const sala = sessao ? buscarSalaPorId(sessao.salaId) : null;
+                
+                const nomeFilme = filme ? filme.titulo : 'Filme não encontrado';
+                const nomeSala = sala ? sala.nome : 'Sala não encontrada';
+                const dataVendaFormatada = formatarData(ingresso.dataVenda);
+                const cpfFormatado = formatarCPF(ingresso.cpfCliente);
+
+                html += `
+                    <tr>
+                        <td>
+                            <strong>${ingresso.nomeCliente}</strong><br>
+                            <small>CPF: ${cpfFormatado}</small>
+                        </td>
+                        <td>
+                            <strong>${nomeFilme}</strong><br>
+                            <small>${nomeSala} - ${sessao ? formatarData(sessao.dataHora) : 'N/A'}</small>
+                        </td>
+                        <td><strong>${ingresso.assento}</strong></td>
+                        <td>${formatarMoeda(ingresso.preco)}</td>
+                        <td>${ingresso.tipoPagamento.replace('-', ' ')}</td>
+                        <td>${dataVendaFormatada}</td>
+                        <td>
+                            <button class="btn btn-secondary" onclick="verDetalhesIngresso('${ingresso.id}')">
+                                Ver Detalhes
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        // Função para ver detalhes do ingresso
+        function verDetalhesIngresso(ingressoId) {
+            const ingressos = carregarDados('ingressos');
+            const ingresso = ingressos.find(i => i.id === ingressoId);
+            if (!ingresso) return;
+
+            const sessao = buscarSessaoPorId(ingresso.sessaoId);
+            const filme = sessao ? buscarFilmePorId(sessao.filmeId) : null;
+            const sala = sessao ? buscarSalaPorId(sessao.salaId) : null;
+
+            const detalhes = `
+                === DETALHES DO INGRESSO ===
+                
+                Cliente: ${ingresso.nomeCliente}
+                CPF: ${formatarCPF(ingresso.cpfCliente)}
+                
+                Filme: ${filme ? filme.titulo : 'Não encontrado'}
+                Sala: ${sala ? sala.nome : 'Não encontrada'}
+                Data/Hora da Sessão: ${sessao ? formatarData(sessao.dataHora) : 'N/A'}
+                
+                Assento: ${ingresso.assento}
+                Preço: ${formatarMoeda(ingresso.preco)}
+                Tipo de Pagamento: ${ingresso.tipoPagamento.replace('-', ' ')}
+                
+                Observações: ${ingresso.observacoes || 'Nenhuma observação'}
+                Data da Venda: ${formatarData(ingresso.dataVenda)}
+            `;
+
+            alert(detalhes);
+        }
+
+        // Funções do mapa de assentos
+        function gerarGridAssentos() {
+            const seatGrid = document.getElementById('seat-grid');
+            const rows = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+            const seatsPerRow = 10;
+            
+            seatGrid.innerHTML = '';
+            
+            rows.forEach(row => {
+                for (let i = 1; i <= seatsPerRow; i++) {
+                    const seatNumber = `${row}${i.toString().padStart(2, '0')}`;
+                    const seat = document.createElement('div');
+                    seat.className = 'seat available';
+                    seat.textContent = seatNumber;
+                    seat.dataset.seat = seatNumber;
+                    
+                    seat.addEventListener('click', function() {
+                        selecionarAssento(seatNumber);
+                    });
+                    
+                    seatGrid.appendChild(seat);
+                }
+            });
+        }
+
+        function selecionarAssento(seatNumber) {
+            // Remove seleção anterior
+            document.querySelectorAll('.seat.selected').forEach(seat => {
+                seat.classList.remove('selected');
+                seat.classList.add('available');
+            });
+            
+            // Seleciona o novo assento
+            const seatElement = document.querySelector(`[data-seat="${seatNumber}"]`);
+            if (seatElement && seatElement.classList.contains('available')) {
+                seatElement.classList.remove('available');
+                seatElement.classList.add('selected');
+                
+                // Atualiza o campo de assento no formulário
+                document.getElementById('assento').value = seatNumber;
+                
+                // Atualiza as informações do assento selecionado
+                atualizarInfoAssento(seatNumber);
+            }
+        }
+
+        function atualizarInfoAssento(seatNumber) {
+            const selectedSeatSpan = document.getElementById('selected-seat');
+            const seatPriceSpan = document.getElementById('seat-price');
+            const sessaoSelect = document.getElementById('sessao');
+            
+            selectedSeatSpan.textContent = seatNumber;
+            
+            // Buscar preço da sessão selecionada
+            if (sessaoSelect.value) {
+                const sessoes = loadData('sessoes') || [];
+                const sessao = sessoes.find(s => s.id === sessaoSelect.value);
+                if (sessao) {
+                    seatPriceSpan.textContent = formatarMoeda(sessao.preco);
+                } else {
+                    seatPriceSpan.textContent = 'R$ 0,00';
+                }
+            } else {
+                seatPriceSpan.textContent = 'R$ 0,00';
+            }
+        }
+
+        function atualizarAssentosOcupados() {
+            const sessaoSelect = document.getElementById('sessao');
+            if (!sessaoSelect.value) return;
+            
+            // Resetar todos os assentos para disponível
+            document.querySelectorAll('.seat').forEach(seat => {
+                if (!seat.classList.contains('selected')) {
+                    seat.classList.remove('occupied');
+                    seat.classList.add('available');
+                }
+            });
+            
+            // Marcar assentos ocupados
+            const ingressos = loadData('ingressos') || [];
+            const assentosOcupados = ingressos
+                .filter(ingresso => ingresso.sessaoId === sessaoSelect.value)
+                .map(ingresso => ingresso.assento);
+            
+            assentosOcupados.forEach(assento => {
+                const seatElement = document.querySelector(`[data-seat="${assento}"]`);
+                if (seatElement) {
+                    seatElement.classList.remove('available', 'selected');
+                    seatElement.classList.add('occupied');
+                }
+            });
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carregar sessões
+            carregarSessoes();
+
+            // Carregar lista de ingressos
+            carregarListaIngressos();
+
+            // Gerar grid de assentos
+            gerarGridAssentos();
+
+            // Event listener para mudança de sessão
+            document.getElementById('sessao').addEventListener('change', function() {
+                mostrarInfoSessao(this.value);
+                atualizarAssentosOcupados();
+                // Limpar seleção de assento ao mudar sessão
+                document.getElementById('assento').value = '';
+                document.getElementById('selected-seat').textContent = 'Nenhum';
+                document.getElementById('seat-price').textContent = 'R$ 0,00';
+            });
+
+            // Event listener para filtro de sessão
+            document.getElementById('filtro-sessao').addEventListener('change', function() {
+                carregarListaIngressos(this.value);
+            });
+
+            // Event listener para formatação do CPF
+            document.getElementById('cpfCliente').addEventListener('input', function() {
+                this.value = formatarCPF(this.value);
+            });
+
+            // Event listener para formatação do assento
+            document.getElementById('assento').addEventListener('input', function() {
+                this.value = this.value.toUpperCase();
+            });
+
+            // Event listener do formulário
+            document.getElementById('form-ingresso').addEventListener('submit', venderIngresso);
+        });
+    </script>
+</body>
+</html>

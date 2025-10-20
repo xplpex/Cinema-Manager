@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Salas - Sistema de Controle de Cinema</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🎬 CinemaControl</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="cadastro-filmes.html" class="nav-link">Cadastro de Filmes</a></li>
+                <li><a href="cadastro-salas.html" class="nav-link active">Cadastro de Salas</a></li>
+                <li><a href="cadastro-sessoes.html" class="nav-link">Cadastro de Sessões</a></li>
+                <li><a href="venda-ingressos.html" class="nav-link">Venda de Ingressos</a></li>
+                <li><a href="sessoes.html" class="nav-link">Sessões Disponíveis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Cadastro de Salas</h2>
+            <p>Configure as salas do cinema com capacidade e especificações técnicas.</p>
+        </section>
+
+        <div class="form-container">
+            <form id="form-sala">
+                <div class="form-group">
+                    <label for="nome">Nome da Sala *</label>
+                    <input type="text" id="nome" class="form-control" required 
+                           placeholder="Ex: Sala 1, Sala Premium, Sala IMAX">
+                </div>
+
+                <div class="form-group">
+                    <label for="capacidade">Capacidade (número de assentos) *</label>
+                    <input type="number" id="capacidade" class="form-control" required 
+                           min="10" max="500" placeholder="Ex: 150">
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo">Tipo de Projeção *</label>
+                    <select id="tipo" class="form-control" required>
+                        <option value="">Selecione o tipo</option>
+                        <option value="2D">2D</option>
+                        <option value="3D">3D</option>
+                        <option value="IMAX">IMAX</option>
+                        <option value="4DX">4DX</option>
+                        <option value="VIP">VIP</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="recursos">Recursos Adicionais</label>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="ar-condicionado" value="ar-condicionado">
+                            Ar Condicionado
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="som-dolby" value="som-dolby">
+                            Som Dolby Atmos
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="acessibilidade" value="acessibilidade">
+                            Acessibilidade
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="poltronas-reclinaveis" value="poltronas-reclinaveis">
+                            Poltronas Reclináveis
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="observacoes">Observações</label>
+                    <textarea id="observacoes" class="form-control" rows="3" 
+                              placeholder="Informações adicionais sobre a sala"></textarea>
+                </div>
+
+                <div class="d-flex gap-1 justify-content-between">
+                    <button type="submit" class="btn btn-success">Salvar Sala</button>
+                    <button type="button" class="btn btn-secondary" onclick="limparFormulario('form-sala')">
+                        Limpar Formulário
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-container">
+            <h3 class="mb-1">Salas Cadastradas</h3>
+            <div id="lista-salas">
+                <!-- Lista de salas será carregada aqui -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Sistema de Controle de Cinema. Desenvolvido com HTML, CSS e JavaScript.</p>
+    </footer>
+
+    <script src="common.js"></script>
+    <script>
+        // Função para salvar sala
+        function salvarSala(evento) {
+            evento.preventDefault();
+
+            // Validar formulário
+            if (!validarFormulario('form-sala')) {
+                mostrarAlerta('Por favor, preencha todos os campos obrigatórios.', 'error');
+                return;
+            }
+
+            // Coletar recursos selecionados
+            const checkboxes = document.querySelectorAll('#form-sala input[type="checkbox"]:checked');
+            const recursos = Array.from(checkboxes).map(cb => cb.value);
+
+            // Coletar dados do formulário
+            const sala = {
+                id: gerarId(),
+                nome: document.getElementById('nome').value.trim(),
+                capacidade: parseInt(document.getElementById('capacidade').value),
+                tipo: document.getElementById('tipo').value,
+                recursos: recursos,
+                observacoes: document.getElementById('observacoes').value.trim(),
+                dataCadastro: new Date().toISOString()
+            };
+
+            // Carregar salas existentes
+            const salas = carregarDados('salas');
+
+            // Verificar se já existe sala com o mesmo nome
+            const salaExistente = salas.find(s => 
+                s.nome.toLowerCase() === sala.nome.toLowerCase()
+            );
+
+            if (salaExistente) {
+                mostrarAlerta('Já existe uma sala cadastrada com este nome.', 'error');
+                return;
+            }
+
+            // Adicionar nova sala
+            salas.push(sala);
+
+            // Salvar no localStorage
+            if (salvarDados('salas', salas)) {
+                mostrarAlerta('Sala cadastrada com sucesso!', 'success');
+                limparFormulario('form-sala');
+                carregarListaSalas();
+            } else {
+                mostrarAlerta('Erro ao salvar sala. Tente novamente.', 'error');
+            }
+        }
+
+        // Função para carregar lista de salas
+        function carregarListaSalas() {
+            const salas = carregarDados('salas');
+            const container = document.getElementById('lista-salas');
+
+            if (salas.length === 0) {
+                container.innerHTML = '<p class="text-center">Nenhuma sala cadastrada ainda.</p>';
+                return;
+            }
+
+            let html = `
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Capacidade</th>
+                            <th>Tipo</th>
+                            <th>Recursos</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            salas.forEach(sala => {
+                const recursosTexto = sala.recursos.length > 0 ? 
+                    sala.recursos.map(r => r.replace('-', ' ')).join(', ') : 
+                    'Nenhum';
+
+                html += `
+                    <tr>
+                        <td><strong>${sala.nome}</strong></td>
+                        <td>${sala.capacidade} assentos</td>
+                        <td>${sala.tipo}</td>
+                        <td>${recursosTexto}</td>
+                        <td>
+                            <button class="btn btn-secondary" onclick="verDetalhesSala('${sala.id}')">
+                                Ver Detalhes
+                            </button>
+                            <button class="btn btn-primary" onclick="excluirSala('${sala.id}')" 
+                                    style="background: #dc3545; margin-left: 0.5rem;">
+                                Excluir
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        // Função para ver detalhes da sala
+        function verDetalhesSala(salaId) {
+            const sala = buscarSalaPorId(salaId);
+            if (!sala) return;
+
+            const recursosTexto = sala.recursos.length > 0 ? 
+                sala.recursos.map(r => r.replace('-', ' ')).join(', ') : 
+                'Nenhum recurso adicional';
+
+            const detalhes = `
+                Nome: ${sala.nome}
+                Capacidade: ${sala.capacidade} assentos
+                Tipo de Projeção: ${sala.tipo}
+                Recursos: ${recursosTexto}
+                Observações: ${sala.observacoes || 'Nenhuma observação'}
+                Data de Cadastro: ${formatarData(sala.dataCadastro)}
+            `;
+
+            alert(detalhes);
+        }
+
+        // Função para excluir sala
+        function excluirSala(salaId) {
+            if (!confirmarAcao('Tem certeza que deseja excluir esta sala?')) {
+                return;
+            }
+
+            // Verificar se a sala está sendo usada em alguma sessão
+            const sessoes = carregarDados('sessoes');
+            const salaEmUso = sessoes.some(sessao => sessao.salaId === salaId);
+
+            if (salaEmUso) {
+                mostrarAlerta('Esta sala não pode ser excluída pois está sendo usada em sessões.', 'error');
+                return;
+            }
+
+            const salas = carregarDados('salas');
+            const salasAtualizadas = salas.filter(sala => sala.id !== salaId);
+
+            if (salvarDados('salas', salasAtualizadas)) {
+                mostrarAlerta('Sala excluída com sucesso!', 'success');
+                carregarListaSalas();
+            } else {
+                mostrarAlerta('Erro ao excluir sala.', 'error');
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carregar lista de salas
+            carregarListaSalas();
+
+            // Adicionar event listener ao formulário
+            document.getElementById('form-sala').addEventListener('submit', salvarSala);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Sessões - Sistema de Controle de Cinema</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🎬 CinemaControl</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="cadastro-filmes.html" class="nav-link">Cadastro de Filmes</a></li>
+                <li><a href="cadastro-salas.html" class="nav-link">Cadastro de Salas</a></li>
+                <li><a href="cadastro-sessoes.html" class="nav-link active">Cadastro de Sessões</a></li>
+                <li><a href="venda-ingressos.html" class="nav-link">Venda de Ingressos</a></li>
+                <li><a href="sessoes.html" class="nav-link">Sessões Disponíveis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Cadastro de Sessões</h2>
+            <p>Programe sessões combinando filmes, salas, horários e preços.</p>
+        </section>
+
+        <div class="form-container">
+            <form id="form-sessao">
+                <div class="form-group">
+                    <label for="filme">Filme *</label>
+                    <select id="filme" class="form-control" required>
+                        <option value="">Selecione um filme</option>
+                    </select>
+                    <small style="color: #666; margin-top: 0.5rem; display: block;">
+                        <a href="cadastro-filmes.html" style="color: #667eea;">Cadastrar novo filme</a>
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="sala">Sala *</label>
+                    <select id="sala" class="form-control" required>
+                        <option value="">Selecione uma sala</option>
+                    </select>
+                    <small style="color: #666; margin-top: 0.5rem; display: block;">
+                        <a href="cadastro-salas.html" style="color: #667eea;">Cadastrar nova sala</a>
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label>Data da Sessão *</label>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="diaSessao" class="form-label-small">Dia</label>
+                            <select id="diaSessao" class="form-control" required>
+                                <option value="">Dia</option>
+                                <option value="01">01</option>
+                                <option value="02">02</option>
+                                <option value="03">03</option>
+                                <option value="04">04</option>
+                                <option value="05">05</option>
+                                <option value="06">06</option>
+                                <option value="07">07</option>
+                                <option value="08">08</option>
+                                <option value="09">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="16">16</option>
+                                <option value="17">17</option>
+                                <option value="18">18</option>
+                                <option value="19">19</option>
+                                <option value="20">20</option>
+                                <option value="21">21</option>
+                                <option value="22">22</option>
+                                <option value="23">23</option>
+                                <option value="24">24</option>
+                                <option value="25">25</option>
+                                <option value="26">26</option>
+                                <option value="27">27</option>
+                                <option value="28">28</option>
+                                <option value="29">29</option>
+                                <option value="30">30</option>
+                                <option value="31">31</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="mesSessao" class="form-label-small">Mês</label>
+                            <select id="mesSessao" class="form-control" required>
+                                <option value="">Mês</option>
+                                <option value="01">Janeiro</option>
+                                <option value="02">Fevereiro</option>
+                                <option value="03">Março</option>
+                                <option value="04">Abril</option>
+                                <option value="05">Maio</option>
+                                <option value="06">Junho</option>
+                                <option value="07">Julho</option>
+                                <option value="08">Agosto</option>
+                                <option value="09">Setembro</option>
+                                <option value="10">Outubro</option>
+                                <option value="11">Novembro</option>
+                                <option value="12">Dezembro</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="anoSessao" class="form-label-small">Ano</label>
+                            <select id="anoSessao" class="form-control" required>
+                                <option value="">Ano</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Horário da Sessão *</label>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="horaSessao" class="form-label-small">Hora</label>
+                            <select id="horaSessao" class="form-control" required>
+                                <option value="">Hora</option>
+                                <option value="08">08</option>
+                                <option value="09">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="16">16</option>
+                                <option value="17">17</option>
+                                <option value="18">18</option>
+                                <option value="19">19</option>
+                                <option value="20">20</option>
+                                <option value="21">21</option>
+                                <option value="22">22</option>
+                                <option value="23">23</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="minutoSessao" class="form-label-small">Minuto</label>
+                            <select id="minutoSessao" class="form-control" required>
+                                <option value="">Minuto</option>
+                                <option value="00">00</option>
+                                <option value="15">15</option>
+                                <option value="30">30</option>
+                                <option value="45">45</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="preco">Preço (R$) *</label>
+                    <input type="number" id="preco" class="form-control" required 
+                           min="0" step="0.01" placeholder="Ex: 25.00">
+                </div>
+
+                <div class="form-group">
+                    <label for="idioma">Idioma *</label>
+                    <select id="idioma" class="form-control" required>
+                        <option value="">Selecione o idioma</option>
+                        <option value="dublado">Dublado</option>
+                        <option value="legendado">Legendado</option>
+                        <option value="original">Original</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="formato">Formato *</label>
+                    <select id="formato" class="form-control" required>
+                        <option value="">Selecione o formato</option>
+                        <option value="2D">2D</option>
+                        <option value="3D">3D</option>
+                        <option value="IMAX">IMAX</option>
+                        <option value="4DX">4DX</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="observacoesSessao">Observações</label>
+                    <textarea id="observacoesSessao" class="form-control" rows="3" 
+                              placeholder="Informações adicionais sobre a sessão"></textarea>
+                </div>
+
+                <div class="d-flex gap-1 justify-content-between">
+                    <button type="submit" class="btn btn-success">Salvar Sessão</button>
+                    <button type="button" class="btn btn-secondary" onclick="limparFormulario('form-sessao')">
+                        Limpar Formulário
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-container">
+            <h3 class="mb-1">Sessões Cadastradas</h3>
+            <div id="lista-sessoes">
+                <!-- Lista de sessões será carregada aqui -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Sistema de Controle de Cinema. Desenvolvido com HTML, CSS e JavaScript.</p>
+    </footer>
+
+    <script src="common.js"></script>
+    <script>
+        // Função para carregar filmes no select
+        function carregarFilmes() {
+            const filmes = carregarDados('filmes');
+            const selectFilme = document.getElementById('filme');
+            
+            selectFilme.innerHTML = '<option value="">Selecione um filme</option>';
+            
+            if (filmes.length === 0) {
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = 'Nenhum filme cadastrado';
+                option.disabled = true;
+                selectFilme.appendChild(option);
+                return;
+            }
+
+            filmes.forEach(filme => {
+                const option = document.createElement('option');
+                option.value = filme.id;
+                option.textContent = `${filme.titulo} (${filme.duracao} min)`;
+                selectFilme.appendChild(option);
+            });
+        }
+
+        // Função para carregar salas no select
+        function carregarSalas() {
+            const salas = carregarDados('salas');
+            const selectSala = document.getElementById('sala');
+            
+            selectSala.innerHTML = '<option value="">Selecione uma sala</option>';
+            
+            if (salas.length === 0) {
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = 'Nenhuma sala cadastrada';
+                option.disabled = true;
+                selectSala.appendChild(option);
+                return;
+            }
+
+            salas.forEach(sala => {
+                const option = document.createElement('option');
+                option.value = sala.id;
+                option.textContent = `${sala.nome} (${sala.capacidade} assentos - ${sala.tipo})`;
+                selectSala.appendChild(option);
+            });
+        }
+
+        // Função para verificar conflito de horário
+        function verificarConflitoHorario(salaId, dataHora, filmeId, sessaoIdExcluir = null) {
+            const sessoes = carregarDados('sessoes');
+            const filme = buscarFilmePorId(filmeId);
+            
+            if (!filme) return false;
+
+            const inicioNovaSessao = new Date(dataHora);
+            const fimNovaSessao = new Date(inicioNovaSessao.getTime() + (filme.duracao * 60000) + (30 * 60000)); // +30min limpeza
+
+            for (let sessao of sessoes) {
+                if (sessao.id === sessaoIdExcluir) continue; // Ignorar a própria sessão ao editar
+                if (sessao.salaId !== salaId) continue; // Só verificar mesma sala
+
+                const filmeExistente = buscarFilmePorId(sessao.filmeId);
+                if (!filmeExistente) continue;
+
+                const inicioSessaoExistente = new Date(sessao.dataHora);
+                const fimSessaoExistente = new Date(inicioSessaoExistente.getTime() + (filmeExistente.duracao * 60000) + (30 * 60000));
+
+                // Verificar sobreposição
+                if (inicioNovaSessao < fimSessaoExistente && fimNovaSessao > inicioSessaoExistente) {
+                    return true; // Há conflito
+                }
+            }
+
+            return false; // Sem conflito
+        }
+
+        // Função para salvar sessão
+        function salvarSessao(evento) {
+            evento.preventDefault();
+
+            // Validar formulário
+            if (!validarFormulario('form-sessao')) {
+                mostrarAlerta('Por favor, preencha todos os campos obrigatórios.', 'error');
+                return;
+            }
+
+            const filmeId = document.getElementById('filme').value;
+            const salaId = document.getElementById('sala').value;
+            
+            // Construir data e hora a partir dos campos separados
+            const dia = document.getElementById('diaSessao').value;
+            const mes = document.getElementById('mesSessao').value;
+            const ano = document.getElementById('anoSessao').value;
+            const hora = document.getElementById('horaSessao').value;
+            const minuto = document.getElementById('minutoSessao').value;
+            
+            const dataHora = `${ano}-${mes}-${dia}T${hora}:${minuto}:00`;
+
+            // Verificar se a data/hora é no futuro
+            const agora = new Date();
+            const dataHoraSessao = new Date(dataHora);
+            
+            if (dataHoraSessao <= agora) {
+                mostrarAlerta('A data e hora da sessão deve ser no futuro.', 'error');
+                return;
+            }
+
+            // Verificar conflito de horário
+            if (verificarConflitoHorario(salaId, dataHora, filmeId)) {
+                mostrarAlerta('Conflito de horário! Já existe uma sessão programada para esta sala neste horário.', 'error');
+                return;
+            }
+
+            // Coletar dados do formulário
+            const sessao = {
+                id: gerarId(),
+                filmeId: filmeId,
+                salaId: salaId,
+                dataHora: dataHora,
+                preco: parseFloat(document.getElementById('preco').value),
+                idioma: document.getElementById('idioma').value,
+                formato: document.getElementById('formato').value,
+                observacoes: document.getElementById('observacoesSessao').value.trim(),
+                dataCadastro: new Date().toISOString()
+            };
+
+            // Carregar sessões existentes
+            const sessoes = carregarDados('sessoes');
+
+            // Adicionar nova sessão
+            sessoes.push(sessao);
+
+            // Salvar no localStorage
+            if (salvarDados('sessoes', sessoes)) {
+                mostrarAlerta('Sessão cadastrada com sucesso!', 'success');
+                limparFormulario('form-sessao');
+                carregarListaSessoes();
+            } else {
+                mostrarAlerta('Erro ao salvar sessão. Tente novamente.', 'error');
+            }
+        }
+
+        // Função para carregar lista de sessões
+        function carregarListaSessoes() {
+            const sessoes = carregarDados('sessoes');
+            const container = document.getElementById('lista-sessoes');
+
+            if (sessoes.length === 0) {
+                container.innerHTML = '<p class="text-center">Nenhuma sessão cadastrada ainda.</p>';
+                return;
+            }
+
+            // Ordenar sessões por data/hora
+            sessoes.sort((a, b) => new Date(a.dataHora) - new Date(b.dataHora));
+
+            let html = `
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Filme</th>
+                            <th>Sala</th>
+                            <th>Data/Hora</th>
+                            <th>Preço</th>
+                            <th>Idioma/Formato</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            sessoes.forEach(sessao => {
+                const filme = buscarFilmePorId(sessao.filmeId);
+                const sala = buscarSalaPorId(sessao.salaId);
+                
+                const nomeFilme = filme ? filme.titulo : 'Filme não encontrado';
+                const nomeSala = sala ? sala.nome : 'Sala não encontrada';
+                const dataFormatada = formatarData(sessao.dataHora);
+
+                html += `
+                    <tr>
+                        <td><strong>${nomeFilme}</strong></td>
+                        <td>${nomeSala}</td>
+                        <td>${dataFormatada}</td>
+                        <td>${formatarMoeda(sessao.preco)}</td>
+                        <td>${sessao.idioma} / ${sessao.formato}</td>
+                        <td>
+                            <button class="btn btn-secondary" onclick="verDetalhesSessao('${sessao.id}')">
+                                Ver Detalhes
+                            </button>
+                            <button class="btn btn-primary" onclick="excluirSessao('${sessao.id}')" 
+                                    style="background: #dc3545; margin-left: 0.5rem;">
+                                Excluir
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        // Função para ver detalhes da sessão
+        function verDetalhesSessao(sessaoId) {
+            const sessao = buscarSessaoPorId(sessaoId);
+            if (!sessao) return;
+
+            const filme = buscarFilmePorId(sessao.filmeId);
+            const sala = buscarSalaPorId(sessao.salaId);
+
+            const detalhes = `
+                Filme: ${filme ? filme.titulo : 'Não encontrado'}
+                Sala: ${sala ? sala.nome : 'Não encontrada'}
+                Data e Hora: ${formatarData(sessao.dataHora)}
+                Preço: ${formatarMoeda(sessao.preco)}
+                Idioma: ${sessao.idioma}
+                Formato: ${sessao.formato}
+                Observações: ${sessao.observacoes || 'Nenhuma observação'}
+                Data de Cadastro: ${formatarData(sessao.dataCadastro)}
+            `;
+
+            alert(detalhes);
+        }
+
+        // Função para excluir sessão
+        function excluirSessao(sessaoId) {
+            if (!confirmarAcao('Tem certeza que deseja excluir esta sessão?')) {
+                return;
+            }
+
+            // Verificar se há ingressos vendidos para esta sessão
+            const ingressos = carregarDados('ingressos');
+            const ingressosVendidos = ingressos.some(ingresso => ingresso.sessaoId === sessaoId);
+
+            if (ingressosVendidos) {
+                mostrarAlerta('Esta sessão não pode ser excluída pois já possui ingressos vendidos.', 'error');
+                return;
+            }
+
+            const sessoes = carregarDados('sessoes');
+            const sessoesAtualizadas = sessoes.filter(sessao => sessao.id !== sessaoId);
+
+            if (salvarDados('sessoes', sessoesAtualizadas)) {
+                mostrarAlerta('Sessão excluída com sucesso!', 'success');
+                carregarListaSessoes();
+            } else {
+                mostrarAlerta('Erro ao excluir sessão.', 'error');
+            }
+        }
+
+        // Função para popular campo de ano
+        function popularAnoSessao() {
+            const anoSelect = document.getElementById('anoSessao');
+            const anoAtual = new Date().getFullYear();
+            
+            for (let ano = anoAtual; ano <= anoAtual + 2; ano++) {
+                const option = document.createElement('option');
+                option.value = ano;
+                option.textContent = ano;
+                anoSelect.appendChild(option);
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Popular campo de ano
+            popularAnoSessao();
+
+            // Carregar dados nos selects
+            carregarFilmes();
+            carregarSalas();
+
+            // Carregar lista de sessões
+            carregarListaSessoes();
+
+            // Adicionar event listener ao formulário
+            document.getElementById('form-sessao').addEventListener('submit', salvarSessao);
+        });
+    </script>
+</body>
+</html>

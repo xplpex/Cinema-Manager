@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Filmes - Sistema de Controle de Cinema</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🎬 CinemaControl</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Início</a></li>
+                <li><a href="cadastro-filmes.html" class="nav-link active">Cadastro de Filmes</a></li>
+                <li><a href="cadastro-salas.html" class="nav-link">Cadastro de Salas</a></li>
+                <li><a href="cadastro-sessoes.html" class="nav-link">Cadastro de Sessões</a></li>
+                <li><a href="venda-ingressos.html" class="nav-link">Venda de Ingressos</a></li>
+                <li><a href="sessoes.html" class="nav-link">Sessões Disponíveis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Cadastro de Filmes</h2>
+            <p>Registre novos filmes no sistema com todas as informações necessárias.</p>
+        </section>
+
+        <div class="form-container">
+            <form id="form-filme">
+                <div class="form-group">
+                    <label for="titulo">Título do Filme *</label>
+                    <input type="text" id="titulo" class="form-control" required 
+                           placeholder="Digite o título do filme">
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao">Descrição *</label>
+                    <textarea id="descricao" class="form-control" rows="4" required 
+                              placeholder="Digite uma breve descrição do filme"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="genero">Gênero *</label>
+                    <select id="genero" class="form-control" required>
+                        <option value="">Selecione o gênero</option>
+                        <option value="acao">Ação</option>
+                        <option value="aventura">Aventura</option>
+                        <option value="comedia">Comédia</option>
+                        <option value="drama">Drama</option>
+                        <option value="ficcao-cientifica">Ficção Científica</option>
+                        <option value="terror">Terror</option>
+                        <option value="suspense">Suspense</option>
+                        <option value="romance">Romance</option>
+                        <option value="animacao">Animação</option>
+                        <option value="documentario">Documentário</option>
+                        <option value="musical">Musical</option>
+                        <option value="fantasia">Fantasia</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="classificacao">Classificação Indicativa *</label>
+                    <select id="classificacao" class="form-control" required>
+                        <option value="">Selecione a classificação</option>
+                        <option value="livre">Livre</option>
+                        <option value="10">10 anos</option>
+                        <option value="12">12 anos</option>
+                        <option value="14">14 anos</option>
+                        <option value="16">16 anos</option>
+                        <option value="18">18 anos</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="duracao">Duração (em minutos) *</label>
+                    <input type="number" id="duracao" class="form-control" required 
+                           min="1" max="500" placeholder="Ex: 120">
+                </div>
+
+                <div class="form-group">
+                    <label>Data de Estreia *</label>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="diaEstreia" class="form-label-small">Dia</label>
+                            <select id="diaEstreia" class="form-control" required>
+                                <option value="">Dia</option>
+                                <option value="01">01</option>
+                                <option value="02">02</option>
+                                <option value="03">03</option>
+                                <option value="04">04</option>
+                                <option value="05">05</option>
+                                <option value="06">06</option>
+                                <option value="07">07</option>
+                                <option value="08">08</option>
+                                <option value="09">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="16">16</option>
+                                <option value="17">17</option>
+                                <option value="18">18</option>
+                                <option value="19">19</option>
+                                <option value="20">20</option>
+                                <option value="21">21</option>
+                                <option value="22">22</option>
+                                <option value="23">23</option>
+                                <option value="24">24</option>
+                                <option value="25">25</option>
+                                <option value="26">26</option>
+                                <option value="27">27</option>
+                                <option value="28">28</option>
+                                <option value="29">29</option>
+                                <option value="30">30</option>
+                                <option value="31">31</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="mesEstreia" class="form-label-small">Mês</label>
+                            <select id="mesEstreia" class="form-control" required>
+                                <option value="">Mês</option>
+                                <option value="01">Janeiro</option>
+                                <option value="02">Fevereiro</option>
+                                <option value="03">Março</option>
+                                <option value="04">Abril</option>
+                                <option value="05">Maio</option>
+                                <option value="06">Junho</option>
+                                <option value="07">Julho</option>
+                                <option value="08">Agosto</option>
+                                <option value="09">Setembro</option>
+                                <option value="10">Outubro</option>
+                                <option value="11">Novembro</option>
+                                <option value="12">Dezembro</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="anoEstreia" class="form-label-small">Ano</label>
+                            <select id="anoEstreia" class="form-control" required>
+                                <option value="">Ano</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-1 justify-content-between">
+                    <button type="submit" class="btn btn-success">Salvar Filme</button>
+                    <button type="button" class="btn btn-secondary" onclick="limparFormulario('form-filme')">
+                        Limpar Formulário
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-container">
+            <h3 class="mb-1">Filmes Cadastrados</h3>
+            <div id="lista-filmes">
+                <!-- Lista de filmes será carregada aqui -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Sistema de Controle de Cinema. Desenvolvido com HTML, CSS e JavaScript.</p>
+    </footer>
+
+    <script src="common.js"></script>
+    <script>
+        // Função para salvar filme
+        function salvarFilme(evento) {
+            evento.preventDefault();
+
+            // Validar formulário
+            if (!validarFormulario('form-filme')) {
+                mostrarAlerta('Por favor, preencha todos os campos obrigatórios.', 'error');
+                return;
+            }
+
+            // Coletar dados do formulário
+            const dia = document.getElementById('diaEstreia').value;
+            const mes = document.getElementById('mesEstreia').value;
+            const ano = document.getElementById('anoEstreia').value;
+            const dataEstreia = `${ano}-${mes}-${dia}`;
+
+            const filme = {
+                id: gerarId(),
+                titulo: document.getElementById('titulo').value.trim(),
+                descricao: document.getElementById('descricao').value.trim(),
+                genero: document.getElementById('genero').value,
+                classificacao: document.getElementById('classificacao').value,
+                duracao: parseInt(document.getElementById('duracao').value),
+                dataEstreia: dataEstreia,
+                dataCadastro: new Date().toISOString()
+            };
+
+            // Carregar filmes existentes
+            const filmes = carregarDados('filmes');
+
+            // Verificar se já existe filme com o mesmo título
+            const filmeExistente = filmes.find(f => 
+                f.titulo.toLowerCase() === filme.titulo.toLowerCase()
+            );
+
+            if (filmeExistente) {
+                mostrarAlerta('Já existe um filme cadastrado com este título.', 'error');
+                return;
+            }
+
+            // Adicionar novo filme
+            filmes.push(filme);
+
+            // Salvar no localStorage
+            if (salvarDados('filmes', filmes)) {
+                mostrarAlerta('Filme cadastrado com sucesso!', 'success');
+                limparFormulario('form-filme');
+                carregarListaFilmes();
+            } else {
+                mostrarAlerta('Erro ao salvar filme. Tente novamente.', 'error');
+            }
+        }
+
+        // Função para carregar lista de filmes
+        function carregarListaFilmes() {
+            const filmes = carregarDados('filmes');
+            const container = document.getElementById('lista-filmes');
+
+            if (filmes.length === 0) {
+                container.innerHTML = '<p class="text-center">Nenhum filme cadastrado ainda.</p>';
+                return;
+            }
+
+            let html = `
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Gênero</th>
+                            <th>Classificação</th>
+                            <th>Duração</th>
+                            <th>Data de Estreia</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            filmes.forEach(filme => {
+                const generoFormatado = filme.genero.charAt(0).toUpperCase() + 
+                                      filme.genero.slice(1).replace('-', ' ');
+                const classificacaoFormatada = filme.classificacao === 'livre' ? 
+                                             'Livre' : `${filme.classificacao} anos`;
+                const dataFormatada = new Date(filme.dataEstreia).toLocaleDateString('pt-BR');
+
+                html += `
+                    <tr>
+                        <td><strong>${filme.titulo}</strong></td>
+                        <td>${generoFormatado}</td>
+                        <td>${classificacaoFormatada}</td>
+                        <td>${filme.duracao} min</td>
+                        <td>${dataFormatada}</td>
+                        <td>
+                            <button class="btn btn-secondary" onclick="verDetalhes('${filme.id}')">
+                                Ver Detalhes
+                            </button>
+                            <button class="btn btn-primary" onclick="excluirFilme('${filme.id}')" 
+                                    style="background: #dc3545; margin-left: 0.5rem;">
+                                Excluir
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        // Função para ver detalhes do filme
+        function verDetalhes(filmeId) {
+            const filme = buscarFilmePorId(filmeId);
+            if (!filme) return;
+
+            const detalhes = `
+                Título: ${filme.titulo}
+                Descrição: ${filme.descricao}
+                Gênero: ${filme.genero.charAt(0).toUpperCase() + filme.genero.slice(1).replace('-', ' ')}
+                Classificação: ${filme.classificacao === 'livre' ? 'Livre' : filme.classificacao + ' anos'}
+                Duração: ${filme.duracao} minutos
+                Data de Estreia: ${new Date(filme.dataEstreia).toLocaleDateString('pt-BR')}
+                Data de Cadastro: ${formatarData(filme.dataCadastro)}
+            `;
+
+            alert(detalhes);
+        }
+
+        // Função para excluir filme
+        function excluirFilme(filmeId) {
+            if (!confirmarAcao('Tem certeza que deseja excluir este filme?')) {
+                return;
+            }
+
+            const filmes = carregarDados('filmes');
+            const filmesAtualizados = filmes.filter(filme => filme.id !== filmeId);
+
+            if (salvarDados('filmes', filmesAtualizados)) {
+                mostrarAlerta('Filme excluído com sucesso!', 'success');
+                carregarListaFilmes();
+            } else {
+                mostrarAlerta('Erro ao excluir filme.', 'error');
+            }
+        }
+
+        // Função para popular campo de ano
+        function popularAno() {
+            const anoSelect = document.getElementById('anoEstreia');
+            const anoAtual = new Date().getFullYear();
+            
+            for (let ano = anoAtual; ano <= anoAtual + 10; ano++) {
+                const option = document.createElement('option');
+                option.value = ano;
+                option.textContent = ano;
+                anoSelect.appendChild(option);
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Popular campo de ano
+            popularAno();
+
+            // Carregar lista de filmes
+            carregarListaFilmes();
+
+            // Adicionar event listener ao formulário
+            document.getElementById('form-filme').addEventListener('submit', salvarFilme);
+        });
+    </script>
+</body>
+</html>
